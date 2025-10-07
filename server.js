@@ -1,9 +1,14 @@
-const express = require('express');
-const connectDb = require('./src/db/db')
-const app = require('./src/app');
+require("dotenv").config();
+const express = require("express");
+const app = require("./src/app");
+const connectDb = require("./src/db/db");
+const authRoute = require("./src/routes/Auth.routes");
 
 connectDb();
+app.use(express.json());
 
-app.listen(3000, () => {
-    console.log('Server is running on port 3000');
+app.use("/auth", authRoute);
+
+app.listen(3000, (req, res) => {
+  console.log("Server is running on port 3000");
 });

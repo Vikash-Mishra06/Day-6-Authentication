@@ -1,13 +1,13 @@
-require('dotenv').config();
-const mongoose = require('mongoose');
+const mongoose = require("mongoose");
 
 function connectDb() {
-    mongoose.connect(process.env.MONGODB_URL)
+  mongoose
+    .connect(process.env.MONGODB_URL)
     .then(() => {
-        console.log('Connected to MongoDB');
+      console.log("Connected to DB");
     })
     .catch((err) => {
-        console.error('Error connecting to MongoDB', err);
+      console.log("Error connecting to DB", err);
     });
 }
 
